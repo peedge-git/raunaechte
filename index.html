@@ -86,6 +86,19 @@ textarea{width:100%;min-height:90px;font:16px/1.5 inherit;font-family:inherit;co
 .last .w{font-size:24px;margin:10px 0 16px}
 @keyframes unfold{from{transform:scaleY(.1) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
 .hide{display:none!important}
+/* Anleitung, Thema, Morgen */
+details.how{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
+details.how summary{cursor:pointer;color:var(--frost)}
+details.how ul,details.how ol{padding-left:20px;margin:10px 0}
+details.how li{margin:0 0 6px}
+.theme{font:600 13px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--soft);margin-top:8px}
+.task{font-size:15px;line-height:1.55;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.task b{color:var(--gold);font-weight:600}
+.morn{width:100%;margin-top:6px;text-align:left}
+.morn summary{cursor:pointer;font-size:14px;color:var(--soft)}
+.morn label{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:14px;color:var(--soft)}
+.morn label span{width:74px;flex:none}
+.morn input{flex:1;min-width:0;font:16px/1.4 inherit;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 /* Hinweis + Mitnehmen */
 .hint{font-size:14px;line-height:1.5;color:var(--soft);background:rgba(233,196,106,.07);border:1px solid rgba(233,196,106,.28);border-radius:14px;padding:12px 14px;margin:0 0 18px}
 .hint b{color:var(--gold);font-weight:600}
@@ -118,12 +131,14 @@ details.card[open] summary::before{content:"▾ "}
   .slip .nr{position:absolute;right:4mm;top:3mm;font-size:8pt;color:#777}
   .slip .wt{font-size:12pt;margin-top:4mm}
   .ln{border-bottom:1px solid #bbb;height:7.5mm}
+  .nb .ln{height:6mm}
+  .nb .ex{font-size:9.5pt}
   .book{break-before:page}
-  .nb{break-inside:avoid;border-top:1px solid #999;padding:3mm 0 2mm}
+  .nb{break-inside:avoid;border-top:1px solid #999;padding:1.8mm 0 1mm;line-height:1.3}
   .nb .hd{display:flex;justify-content:space-between;font-weight:600}
-  .nb .pv{font-style:italic;font-size:9.5pt;margin:1.5mm 0}
-  .nb .pq{margin:1mm 0}
-  .nb .nt2{white-space:pre-wrap;font-size:10pt;min-height:15mm}
+  .nb .pv{font-style:italic;font-size:9pt;margin:1mm 0}
+  .nb .pq{margin:.6mm 0}
+  .nb .nt2{white-space:pre-wrap;font-size:10pt;min-height:11mm}
   .box{display:inline-block;width:3.2mm;height:3.2mm;border:1px solid #000;vertical-align:-.4mm;margin-right:1.5mm}
   .safe{font-size:9pt;color:#333;border-left:2px solid #999;padding-left:3mm;margin:3mm 0}
 }
@@ -132,24 +147,82 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:13px;text-align:center}
 footer a{color:var(--frost)}
 .fade{animation:fade .8s ease-out both}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Schmuck ---------- */
+header.hero{position:relative;padding:54px 0 0;overflow:hidden}
+header.hero .wrap{position:relative;z-index:2}
+.sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 3.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.aurora{position:absolute;left:-20%;right:-20%;top:-30%;height:80%;z-index:0;pointer-events:none;filter:blur(40px);opacity:.55;background:radial-gradient(40% 50% at 30% 55%,rgba(86,190,170,.35),transparent 70%),radial-gradient(35% 45% at 70% 45%,rgba(140,110,220,.35),transparent 70%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(8%) scaleY(1.15)}}
+h1{font-size:clamp(44px,11vw,76px);text-wrap:balance}
+h1,h1 em{background:linear-gradient(100deg,#f3f0e6 0%,#f3f0e6 35%,#ffe7a8 50%,#f3f0e6 65%,#f3f0e6 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s linear infinite}
+h1 em{background-image:linear-gradient(100deg,#c99a3d,#ffe7a8 45%,#e9c46a 60%,#c99a3d)}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-130% 0}}
+.scene{position:relative;z-index:1;height:150px;margin-top:6px}
+.scene .forest{position:absolute;left:0;bottom:-1px;width:100%;height:110px;display:block}
+.candle{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:64px;height:132px;z-index:1;overflow:visible}
+.flame{transform-origin:32px 46px;animation:flicker 1.7s ease-in-out infinite}
+.halo{animation:halo 2.6s ease-in-out infinite;transform-origin:32px 34px}
+@keyframes flicker{0%,100%{transform:scale(1,1) rotate(-1deg)}25%{transform:scale(.94,1.08) rotate(2deg)}50%{transform:scale(1.04,.94) rotate(-2deg)}75%{transform:scale(.97,1.05) rotate(1deg)}}
+@keyframes halo{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+h2{display:flex;align-items:center;gap:14px;font-size:clamp(25px,6vw,32px)}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(233,196,106,.55),transparent)}
+.card,details.how{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border-color:rgba(233,196,106,.2);box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+details.how{box-shadow:0 8px 24px rgba(0,0,0,.22);transition:border-color .2s}
+details.how:hover,details.how[open]{border-color:rgba(233,196,106,.5)}
+details.how summary{list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::after{content:"✦";color:var(--gold);transition:transform .35s}
+details.how[open] summary::after{transform:rotate(180deg) scale(1.2)}
+.btn:not(.ghost){background:linear-gradient(135deg,#ffe3a0,#e9c46a 45%,#c9952f);box-shadow:0 6px 22px rgba(233,196,106,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.nt{border-radius:50% 50% 14px 14px;padding:14px 4px 10px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));transition:transform .2s,box-shadow .2s}
+.nt.open{background:linear-gradient(180deg,rgba(233,196,106,.22),rgba(233,196,106,.04));animation:breathe 2.8s ease-in-out infinite}
+.nt.open:hover,.nt.done:hover{transform:translateY(-3px)}
+.nt.done{background:linear-gradient(180deg,rgba(233,196,106,.16),rgba(120,70,30,.12));border-color:rgba(233,196,106,.35)}
+@keyframes breathe{0%,100%{box-shadow:0 0 8px rgba(233,196,106,.2)}50%{box-shadow:0 0 22px rgba(233,196,106,.55)}}
+.task{background:rgba(0,0,0,.2);border-color:rgba(233,196,106,.25)}
+.wish input{background:linear-gradient(135deg,#fbf5e6,#eee1c2)}
+footer{border-top:1px solid var(--line)}
+.scene .forest{-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
+.status{max-width:100%;border-radius:22px;text-wrap:balance}
+@media (max-width:420px){header.hero{padding-top:40px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}#snow{display:none}}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <main>
-<header class="hero"><div class="wrap">
+<header class="hero">
+<div class="aurora" aria-hidden="true"></div><div class="sky" id="sky" aria-hidden="true"></div>
+<div class="wrap">
   <svg class="moon" id="moon" viewBox="0 0 100 100" role="img" aria-label="Mondphase heute"></svg>
   <h1>Dreizehn <em>Nächte</em></h1>
   <p class="sub">Zwölf Wünsche für den Rauch, einer für dich.</p>
   <div class="status sans" id="status">…</div>
-</div></header>
+</div>
+<div class="scene"><svg class="forest" viewBox="0 0 680 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 L0 84 L14 45 L21 66 L18 66 L29 84 L44 51 L51 69 L48 68 L59 84 L72 20 L77 55 L74 54 L84 84 L96 31 L102 60 L100 59 L109 84 L126 51 L133 69 L129 68 L142 84 L161 22 L169 56 L166 55 L180 84 L194 52 L199 70 L197 69 L207 84 L220 27 L225 58 L222 57 L232 84 L247 50 L254 69 L251 68 L262 84 L276 49 L281 68 L279 68 L289 84 L305 27 L312 58 L309 57 L321 84 L333 18 L338 54 L336 53 L345 84 L358 40 L363 64 L360 63 L370 84 L387 51 L394 69 L391 68 L404 84 L420 29 L428 59 L424 58 L437 84 L449 40 L454 64 L452 63 L461 84 L473 19 L478 55 L476 53 L485 84 L504 46 L512 67 L508 66 L522 84 L536 28 L542 59 L539 58 L550 84 L563 20 L569 55 L566 54 L576 84 L588 18 L594 54 L592 53 L601 84 L615 19 L621 55 L618 53 L629 84 L648 43 L656 66 L652 65 L666 84 L678 18 L684 54 L682 53 L691 84 L680 110 Z" fill="#13224a"/><path d="M0 110 L0 100 L20 72 L29 87 L25 87 L40 100 L58 75 L65 89 L62 88 L75 100 L94 56 L102 80 L99 79 L113 100 L128 60 L135 82 L132 81 L144 100 L159 59 L166 82 L163 81 L174 100 L190 63 L198 83 L194 83 L207 100 L227 61 L236 82 L232 82 L247 100 L265 54 L273 79 L269 78 L283 100 L300 64 L308 84 L305 83 L318 100 L338 64 L346 84 L342 83 L357 100 L374 69 L382 86 L379 85 L392 100 L408 53 L416 79 L412 78 L425 100 L441 56 L448 80 L445 79 L457 100 L478 71 L487 87 L483 86 L499 100 L514 60 L521 82 L518 81 L530 100 L547 62 L554 83 L551 82 L564 100 L582 50 L591 78 L587 76 L601 100 L618 55 L626 80 L623 79 L636 100 L654 69 L663 86 L659 85 L673 100 L692 76 L701 89 L697 89 L712 100 L680 110 Z" fill="#081024"/><rect y="99" width="680" height="11" fill="#081024"/></svg><svg class="candle" viewBox="0 0 64 132" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffd27a" stop-opacity=".65"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#b9a37a"/><stop offset=".45" stop-color="#f6ead0"/><stop offset="1" stop-color="#9c8660"/></linearGradient></defs><circle class="halo" cx="32" cy="34" r="56" fill="url(#gl)"/><g class="flame"><path d="M32 12C40 24 43 31 43 37a11 11 0 0 1-22 0c0-7 5-13 11-25z" fill="#ffb14a"/><path d="M32 26c4 6 6 10 6 13a6 6 0 0 1-12 0c0-4 3-7 6-13z" fill="#fff3c4"/></g><path d="M32 46v10" stroke="#3a2a18" stroke-width="2"/><rect x="18" y="54" width="28" height="74" rx="4" fill="url(#wax)"/><ellipse cx="32" cy="55" rx="14" ry="4" fill="#fbf1da"/><path d="M22 55c0 9 1 16 4 16s2-9 3-14z" fill="#fbf1da"/></svg></div>
+</header>
 
 <section><div class="wrap">
   <h2>Das Ritual</h2>
   <p>Die Raunächte sind die Nächte zwischen den Jahren, meist vom Weihnachtstag bis zum Dreikönigstag. Nach alten Bauernregeln steht jede dieser zwölf Nächte für einen Monat des neuen Jahres: die erste für den Januar, die zwölfte für den Dezember.</p>
   <p>Dazu gehört ein neuerer Brauch: Man schreibt <b>dreizehn Wünsche</b> auf Zettel und faltet sie. In jeder Raunacht zieht man blind einen Zettel und verbrennt ihn ungelesen. Diese zwölf Wünsche gibt man ab. Der dreizehnte bleibt übrig, und um den kümmert man sich selbst.</p>
   <p class="note sans">Brauchtum, keine Lehre: Das Monatsorakel stammt aus der Bauernregel, das Wunschritual ist ein neuerer, vor allem in Ratgebern verbreiteter Brauch. Hier zählen die Nächte vom 25./26. Dezember bis zum 5./6. Januar, jede öffnet um 21 Uhr.</p>
+  <details class="how sans"><summary>Vorbereitung: das brauchst du</summary>
+    <ul><li>13 kleine Zettel, ein Stift, ein Notizbuch (oder die Felder hier)</li><li>eine Kerze, Streichhölzer, eine feuerfeste Schale, ein Glas Wasser</li><li>ein Tee und eine Viertelstunde Ruhe</li></ul>
+    <p>Wenn du magst, räum vorher ein wenig auf, auch innerlich: eine Rechnung, ein Anruf, eine Entschuldigung.</p>
+  </details>
+  <details class="how sans"><summary>Dein Abend in fünf Schritten</summary>
+    <ol><li>Kerze anzünden und ankommen</li><li>Zettel ziehen und ungelesen verbrennen</li><li>Die Zeilen und die Frage zur Nacht lesen, Gedanken notieren</li><li>Die kleine Übung machen, heute oder morgen</li><li>Kerze löschen. Am Morgen, wenn du magst, Traum, Stimmung und Wetter festhalten</li></ol>
+    <p>Zwei Minuten zählen auch. Passt ein Abend nicht, holst du die Nacht nach.</p>
+  </details>
+  <details class="how sans"><summary>Sicher mit Feuer und Rauch</summary>
+    <ul><li>Nur in einer feuerfesten Schale auf nicht brennbarer Unterlage, weg von Vorhängen, Zweigen und Deko</li><li>Wasser bereitstellen, Asche auskühlen lassen, nichts unbeaufsichtigt</li><li>Kinder verbrennen nicht selbst</li><li>Räuchern ist kein Muss. Vorsicht bei Asthma, Schwangerschaft, Babys und Haustieren; mit Vögeln im Haus lieber ganz lassen. Lüften tut es auch</li></ul>
+  </details>
+  <p class="note sans" style="margin-top:16px">Anregungen zu Vorbereitung, Abendablauf, Themen und Morgennotizen aus <a style="color:var(--frost)" href="https://www.corinnehardegger.ch/blog/rauhnaechte" target="_blank" rel="noopener">Corinne Hardeggers Beitrag zu den Rauhnächten</a>, hier in eigenen Worten. Manche zählen schon ab dem 24. Dezember.</p>
 </div></section>
 
 <section id="app"><div class="wrap">
@@ -158,6 +231,10 @@ footer a{color:var(--frost)}
   <div id="writeView" class="card hide">
     <h2>Deine dreizehn Wünsche</h2>
     <p>Schreib auf, was du dir für das neue Jahr wünschst. Groß oder klein, für dich oder für andere. Wenn alle dreizehn Zettel beschrieben sind, faltest du sie, und dann liest sie niemand mehr, auch du nicht.</p>
+    <details class="how sans" style="margin:0 0 4px"><summary>So formulierst du deine Wünsche</summary>
+      <ul><li>Bei dir anfangen: Was du selbst tun oder leben kannst, nicht was andere tun sollen</li><li>Bejahend und in der Gegenwart: statt „Ich will keinen Stress mehr“ lieber „Ich gehe ruhig durch meinen Tag“</li><li>Kurz und so, dass du merkst, ob es stimmt</li><li>Nichts, was nur vom Zufall abhängt</li><li>Misch die Bereiche: Körper, Menschen, Arbeit, Freude, Zeit für dich. Kleine Wünsche zählen</li></ul>
+      <p>Zum Beispiel: „Ich schlafe, bevor ich erschöpft bin.“ · „Ich rufe an, statt nur daran zu denken.“</p>
+    </details>
     <div class="wishes" id="wishes"></div>
     <div class="row"><button class="btn" id="seal" disabled>Zettel falten und ins Glas legen</button><span class="count sans" id="count">0 von 13</span></div>
     <p class="sans" style="font-size:14px;margin:18px 0 0">Lieber mit echten Zetteln aus Papier? <button class="linkbtn" id="printBtn1">Zettel und Begleitheft drucken</button> · <button class="linkbtn" id="paperMode">Ich schreibe auf Papier, hier nur mitzählen</button></p>
@@ -249,6 +326,20 @@ const NIGHTS=[
  ["November ist kein Monat für den Mut,<br>der Regen fällt, die Tage werden knapp.<br>Doch Tee und eine Decke tun so gut,<br>und eine Freundin hält den Kummer ab.","Was hält dich warm, wenn es grau wird?"],
  ["Dezember, und das Jahr wird wieder rund,<br>man zählt, was war, und manches zählt nicht mehr.<br>Ein Licht im Fenster hat schon seinen Grund:<br>Es zeigt den Weg nach Haus, von irgendwoher.","Wofür bist du dankbar?"]
 ];
+const THEMES=[
+ ["Ankommen","Sitz fünf Minuten bei der Kerze und tu nichts. Dann schreib drei Dinge auf, die du gerade hörst, riechst oder spürst."],
+ ["Loslassen","Schreib auf, was du nicht mitnehmen willst. Zerreiß den Zettel und wirf ihn weg."],
+ ["Körper und Gesundheit","Geh eine Viertelstunde an die Luft und achte nur auf deinen Atem und deine Schritte."],
+ ["Beziehungen und Familie","Schick jemandem eine kurze Nachricht, was du an der Person schätzt."],
+ ["Freude und Kreativität","Kritzle, sing oder koch etwas, das nicht gut werden muss."],
+ ["Arbeit und Alltag","Schreib auf, was dir Kraft nimmt und was dir Kraft gibt. Streich eine Kleinigkeit, die nur nimmt."],
+ ["Rückblick","Blätter durch die Fotos des Jahres und such drei Augenblicke aus."],
+ ["Neubeginn","Mach heute etwas zum ersten Mal, und sei es winzig."],
+ ["Dankbarkeit","Schreib drei Sätze Dank, an jemanden oder an dich selbst."],
+ ["Sorgen","Schreib eine Sorge auf und daneben den kleinsten Schritt, den du tun kannst."],
+ ["Werte und Richtung","Wähl drei Wörter, nach denen du im neuen Jahr entscheiden willst."],
+ ["Abschluss und Dank","Lies deine Notizen und schreib einen Satz an dich in einem Jahr."]
+];
 const LAST="Zwölf Wünsche sind jetzt Rauch und unterwegs,<br>wohin, das weiß man nicht, und das ist gut.<br>Der letzte aber bleibt, du hältst ihn fest,<br>er braucht nur eine Hand, die etwas tut.";
 
 /* ---------- Kalender ---------- */
@@ -281,6 +372,7 @@ function save(){try{localStorage.setItem(key(Y),JSON.stringify(st))}catch(e){}}
 })();
 
 /* ---------- Schnee ---------- */
+(function sky(){const k=$("#sky");for(let i=0;i<60;i++){const e=document.createElement("i");e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*72}%;animation-delay:${(Math.random()*3.6).toFixed(2)}s`;k.appendChild(e)}})();
 (function snow(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const c=$("#snow"),x=c.getContext("2d");let W,H,fl=[];
@@ -353,9 +445,15 @@ function renderNights(){
     box.appendChild(d)}
 }
 
-function poemHTML(n){return `<div class="poem fade"><div class="m">${n}. Raunacht · ${MONTHS[n-1]}</div><p class="v">${NIGHTS[n-1][0]}</p><p class="q">${NIGHTS[n-1][1]}</p></div>
- <textarea id="note" placeholder="Deine Gedanken zu dieser Nacht (bleiben auf diesem Gerät)"></textarea><div class="saved sans" id="saved"></div>`}
-function bindNote(n){const t=$("#note");t.value=st.notes[n]||"";let to;t.addEventListener("input",()=>{st.notes[n]=t.value;save();clearTimeout(to);$("#saved").textContent="gespeichert";to=setTimeout(()=>$("#saved").textContent="",1200)})}
+function poemHTML(n){return `<div class="poem fade"><div class="m">${n}. Raunacht · ${MONTHS[n-1]}</div><div class="theme">${THEMES[n-1][0]}</div><p class="v">${NIGHTS[n-1][0]}</p><p class="q">${NIGHTS[n-1][1]}</p><p class="task sans"><b>Übung:</b> ${THEMES[n-1][1]}</p></div>
+ <textarea id="note" placeholder="Deine Gedanken zu dieser Nacht (bleiben auf diesem Gerät)"></textarea><div class="saved sans" id="saved"></div>
+ <details class="morn sans"><summary>Am Morgen danach: Traum, Stimmung, Wetter</summary>${MORN.map(([k,l])=>`<label><span>${l}</span><input data-m="${k}" maxlength="200"></label>`).join("")}</details>`}
+const MORN=[["traum","Traum"],["stimmung","Stimmung"],["wetter","Wetter"]];
+const morning=n=>MORN.map(([k,l])=>{const v=((st.morning||{})[n]||{})[k];return v&&v.trim()?l+": "+v.trim():""}).filter(Boolean);
+function bindNote(n){
+  document.querySelectorAll(".morn input").forEach(i=>{i.value=((st.morning||{})[n]||{})[i.dataset.m]||"";i.addEventListener("input",()=>{st.morning=st.morning||{};st.morning[n]=st.morning[n]||{};st.morning[n][i.dataset.m]=i.value;save()})});
+  if(morning(n).length)document.querySelector(".morn").open=true;
+  const t=$("#note");t.value=st.notes[n]||"";let to;t.addEventListener("input",()=>{st.notes[n]=t.value;save();clearTimeout(to);$("#saved").textContent="gespeichert";to=setTimeout(()=>$("#saved").textContent="",1200)})}
 
 function renderStage(){
   const s=$("#stage"),t=NOW();
@@ -363,7 +461,7 @@ function renderStage(){
   const n=nextNight();
   if(n){
     const behind=openNights().filter(x=>!st.burned.includes(x)).length;
-    s.innerHTML=`<p class="fade">${n}. Raunacht · ${MONTHS[n-1]}${behind>1?`<br><span class="note sans" style="border:0;padding:0">Du holst Nächte nach: noch ${behind} offen. Eine nach der anderen.</span>`:""}</p>
+    s.innerHTML=`<p class="fade">${n}. Raunacht · ${MONTHS[n-1]} · ${THEMES[n-1][0]}<br><span class="note sans" style="border:0;padding:0">Zünde eine Kerze an und komm kurz an.</span>${behind>1?`<br><span class="note sans" style="border:0;padding:0">Du holst Nächte nach: noch ${behind} offen. Eine nach der anderen.</span>`:""}</p>
       <button class="btn" id="draw">Einen Zettel ziehen</button>`;
     $("#draw").onclick=()=>drawPaper(n);return}
   if(st.burned.length===12){
@@ -380,7 +478,7 @@ function renderStage(){
 function drawPaper(n){
   const s=$("#stage");
   s.innerHTML=st.paper
-    ?`<p>Zieh jetzt blind einen Zettel aus deinem Glas und verbrenne ihn ungelesen, am besten in einer feuerfesten Schale.</p><div class="paper draw" id="paper"></div><button class="btn" id="burn">Ist verbrannt</button>`
+    ?`<p>Zieh jetzt blind einen Zettel aus deinem Glas und verbrenne ihn ungelesen, in einer feuerfesten Schale, mit Wasser in der Nähe.</p><div class="paper draw" id="paper"></div><button class="btn" id="burn">Ist verbrannt</button>`
     :`<p>Der Zettel bleibt gefaltet. Lies ihn nicht, gib ihn ab.</p><div class="paper draw" id="paper"></div><button class="btn" id="burn">Verbrennen</button>`;
   $("#burn").onclick=()=>{
     $("#burn").disabled=true;const p=$("#paper");p.classList.remove("draw");p.classList.add("burn");
@@ -406,7 +504,7 @@ $("#ics").onclick=()=>{
 };
 $("#exp").onclick=()=>{
   let md=`# Raunächte ${Y}/${Y+1}\n\n`;
-  for(let n=1;n<=12;n++){if(!st.burned.includes(n))continue;md+=`## ${n}. Raunacht · ${MONTHS[n-1]}\n\n*${NIGHTS[n-1][1]}*\n\n${(st.notes[n]||"").trim()||"–"}\n\n`}
+  for(let n=1;n<=12;n++){if(!st.burned.includes(n))continue;md+=`## ${n}. Raunacht · ${MONTHS[n-1]}\n\nThema: ${THEMES[n-1][0]}\n\n*${NIGHTS[n-1][1]}*\n\n${(st.notes[n]||"").trim()||"–"}\n\n${morning(n).map(x=>"- "+x+"\n").join("")}${morning(n).length?"\n":""}`}
   if(st.revealed&&!st.paper)md+=`## Der dreizehnte Wunsch\n\n${st.wishes[st.order[12]]}\n`;
   download("raunaechte-"+Y+".md","text/markdown",md);
 };
@@ -498,7 +596,7 @@ function buildPrint(){
   const typed=!st.sealed&&st.wishes.some(w=>w.trim());
   const lines=k=>'<div class="ln"></div>'.repeat(k);
   let h=`<h1>Dreizehn Nächte · Raunächte ${Y}/${String(Y+1).slice(2)}</h1>
-  <p class="lead">Schneide die dreizehn Zettel aus, schreib auf jeden einen Wunsch, falte sie und leg sie in ein Glas. In jeder Raunacht ziehst du blind einen und verbrennst ihn ungelesen. Den letzten öffnest du am ${fmt(lastOpen(Y))}: Um diesen Wunsch kümmerst du dich selbst.</p>
+  <p class="lead">Schneide die dreizehn Zettel aus, schreib auf jeden einen Wunsch, falte sie und leg sie in ein Glas. Schreib bejahend, in der Gegenwart und über das, was bei dir liegt. In jeder Raunacht ziehst du blind einen und verbrennst ihn ungelesen. Den letzten öffnest du am ${fmt(lastOpen(Y))}: Um diesen Wunsch kümmerst du dich selbst.</p>
   <div class="slips">`;
   for(let i=0;i<13;i++){const w=typed?st.wishes[i].trim():"";h+=`<div class="slip"><span class="nr">${i+1}</span>${w?`<div class="wt">${esc(w)}</div>`:lines(4)}</div>`}
   h+=`</div><p class="safe">Feuer nur in einer feuerfesten Schale, mit Wasser in der Nähe, nie unbeaufsichtigt.</p>
@@ -506,9 +604,10 @@ function buildPrint(){
   <p class="lead">Jede Nacht öffnet um 21 Uhr. Abhaken, wenn der Zettel verbrannt ist, und notieren, was dir zur Frage einfällt.</p>`;
   for(let n=1;n<=12;n++){
     const note=(st.notes[n]||"").trim(),done=st.burned.includes(n);
-    h+=`<div class="nb"><div class="hd"><span>${n}. Raunacht · ${MONTHS[n-1]}</span><span>${fmt(nightStart(Y,n))}, ab 21 Uhr</span></div>
-    <div class="pv">${NIGHTS[n-1][0]}</div><div class="pq"><span class="box"${done?' style="background:#000"':""}></span>Zettel verbrannt · <i>${NIGHTS[n-1][1]}</i></div>
-    ${note?`<div class="nt2">${esc(note)}</div>`:lines(2)}</div>`}
+    h+=`<div class="nb"><div class="hd"><span>${n}. Raunacht · ${MONTHS[n-1]} · ${THEMES[n-1][0]}</span><span>${fmt(nightStart(Y,n))}, ab 21 Uhr</span></div>
+    <div class="pv">${NIGHTS[n-1][0].split("<br>").reduce((a,l,i)=>a+(i===0?"":i===2?"<br>":" ")+l,"")}</div><div class="pq"><span class="box"${done?' style="background:#000"':""}></span>Zettel verbrannt · <i>${NIGHTS[n-1][1]}</i></div>
+    <div class="pq ex">Übung: ${THEMES[n-1][1]}</div>
+    ${note?`<div class="nt2">${esc(note)}</div>`:lines(2)}<div class="pq">${morning(n).length?esc(morning(n).join(" · ")):"Morgens · Traum / Stimmung / Wetter:"}</div>${morning(n).length?"":lines(1)}</div>`}
   h+=`<div class="nb"><div class="hd"><span>Der dreizehnte Zettel</span><span>${fmt(lastOpen(Y))}</span></div>
     <div class="pv">${LAST}</div><div class="pq"><span class="box"></span>Geöffnet. Mein Auftrag fürs Jahr:</div>${lines(2)}</div>
   <p class="lead" style="margin-top:4mm;font-size:8.5pt">Texte frei im Ton von Mascha Kaléko geschrieben, keine Zitate. ${esc(location.href.split("?")[0].split("#")[0])}</p></div>`;
