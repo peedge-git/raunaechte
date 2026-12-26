@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1530">
 <meta name="description" content="Die zwölf Raunächte mit dem Ritual der dreizehn Wünsche. Alles bleibt auf deinem Gerät.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Raunächte">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Dreizehn Nächte · Die Raunächte</title>
 <style>
 :root{--night:#0b1530;--deep:#081024;--ink:#eef1f8;--soft:#b9c3dc;--gold:#e9c46a;--ember:#ff8a3d;--frost:#cfe3f5;--card:rgba(255,255,255,.05);--line:rgba(207,227,245,.18)}
@@ -79,6 +86,47 @@ textarea{width:100%;min-height:90px;font:16px/1.5 inherit;font-family:inherit;co
 .last .w{font-size:24px;margin:10px 0 16px}
 @keyframes unfold{from{transform:scaleY(.1) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
 .hide{display:none!important}
+/* Hinweis + Mitnehmen */
+.hint{font-size:14px;line-height:1.5;color:var(--soft);background:rgba(233,196,106,.07);border:1px solid rgba(233,196,106,.28);border-radius:14px;padding:12px 14px;margin:0 0 18px}
+.hint b{color:var(--gold);font-weight:600}
+.linkbtn{background:none;border:0;padding:0;color:var(--frost);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.move h3{font-weight:400;font-size:20px;margin:0 0 .4em;color:var(--frost)}
+.move textarea{min-height:70px;font:12px/1.4 ui-monospace,Menlo,monospace;word-break:break-all}
+.move .part+.part{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.msg{font-size:14px;color:var(--gold);min-height:1.3em;margin-top:8px}
+input[type=file]{font-size:14px;color:var(--soft);max-width:100%}
+/* Daten */
+details.card summary{cursor:pointer;font-size:17px;color:var(--frost);list-style:none}
+details.card summary::before{content:"▸ ";color:var(--gold)}
+details.card[open] summary::before{content:"▾ "}
+.dt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.dt td{border-top:1px solid var(--line);padding:8px 6px 8px 0;vertical-align:top}
+.dt td:last-child{text-align:right;white-space:nowrap}
+/* Druck */
+#print{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important;color:#000!important}
+  body{font-size:10.5pt;line-height:1.4}
+  main,#snow{display:none!important}
+  #print{display:block}
+  #print h1{font-size:20pt;margin:0 0 2mm;color:#000}
+  #print h2{font-size:14pt;margin:0 0 3mm;color:#000}
+  #print .lead{margin:0 0 4mm;font-size:10pt}
+  .slips{display:grid;grid-template-columns:repeat(3,1fr)}
+  .slip{border:1px dashed #888;height:44mm;padding:4mm 5mm;position:relative;margin:-.5px}
+  .slip .nr{position:absolute;right:4mm;top:3mm;font-size:8pt;color:#777}
+  .slip .wt{font-size:12pt;margin-top:4mm}
+  .ln{border-bottom:1px solid #bbb;height:7.5mm}
+  .book{break-before:page}
+  .nb{break-inside:avoid;border-top:1px solid #999;padding:3mm 0 2mm}
+  .nb .hd{display:flex;justify-content:space-between;font-weight:600}
+  .nb .pv{font-style:italic;font-size:9.5pt;margin:1.5mm 0}
+  .nb .pq{margin:1mm 0}
+  .nb .nt2{white-space:pre-wrap;font-size:10pt;min-height:15mm}
+  .box{display:inline-block;width:3.2mm;height:3.2mm;border:1px solid #000;vertical-align:-.4mm;margin-right:1.5mm}
+  .safe{font-size:9pt;color:#333;border-left:2px solid #999;padding-left:3mm;margin:3mm 0}
+}
 @media (max-width:420px){.card{padding:18px 14px}.wrap{padding:0 16px}}
 footer{padding:40px 0 60px;color:var(--soft);font-size:13px;text-align:center}
 footer a{color:var(--frost)}
@@ -105,12 +153,15 @@ footer a{color:var(--frost)}
 </div></section>
 
 <section id="app"><div class="wrap">
+  <div class="hint sans hide" id="homeHint"></div>
   <!-- Schritt 1 -->
   <div id="writeView" class="card hide">
     <h2>Deine dreizehn Wünsche</h2>
     <p>Schreib auf, was du dir für das neue Jahr wünschst. Groß oder klein, für dich oder für andere. Wenn alle dreizehn Zettel beschrieben sind, faltest du sie, und dann liest sie niemand mehr, auch du nicht.</p>
     <div class="wishes" id="wishes"></div>
     <div class="row"><button class="btn" id="seal" disabled>Zettel falten und ins Glas legen</button><span class="count sans" id="count">0 von 13</span></div>
+    <p class="sans" style="font-size:14px;margin:18px 0 0">Lieber mit echten Zetteln aus Papier? <button class="linkbtn" id="printBtn1">Zettel und Begleitheft drucken</button> · <button class="linkbtn" id="paperMode">Ich schreibe auf Papier, hier nur mitzählen</button></p>
+    <p class="sans" style="font-size:14px;margin:10px 0 0"><button class="linkbtn" id="impOpen">Schon auf einem anderen Gerät begonnen? Ritual hierher holen</button></p>
   </div>
 
   <!-- Schritt 2 -->
@@ -126,19 +177,54 @@ footer a{color:var(--frost)}
 
 <section id="tools" class="hide"><div class="wrap">
   <h2>Für dich</h2>
-  <p class="sans" style="font-size:15px">Erinnerung um 21 Uhr in deinen Kalender holen, deine Notizen sichern oder neu beginnen.</p>
+  <p class="sans" style="font-size:15px">Erinnerung um 21 Uhr in deinen Kalender holen, dein Ritual auf ein anderes Gerät mitnehmen, deine Notizen sichern oder neu beginnen.</p>
   <div class="row">
+    <button class="btn ghost small" id="mv">Auf anderes Gerät mitnehmen</button>
+    <button class="btn ghost small" id="printBtn2">Begleitheft drucken</button>
     <button class="btn ghost small" id="ics">Erinnerungen (Kalender)</button>
     <button class="btn ghost small" id="exp">Notizen als Text sichern</button>
     <button class="btn ghost small" id="reset">Neu beginnen</button>
   </div>
 </div></section>
 
+<section id="move" class="hide"><div class="wrap">
+  <div class="card move sans" style="font-size:15px">
+    <div class="part" id="expPart">
+      <h3>Mitnehmen</h3>
+      <p>Dieser Code ist dein ganzes Ritual: die gefalteten Zettel, welche Nächte schon verbrannt sind und deine Notizen. Kopier ihn oder schick ihn dir selbst, und füg ihn auf dem anderen Gerät unter „Ritual hierher holen“ ein. Er ist auch eine Sicherung, falls der Browser einmal aufräumt.</p>
+      <textarea id="code" readonly aria-label="Dein Ritual als Code"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn small" id="copy">Code kopieren</button>
+        <button class="btn ghost small hide" id="share">Teilen</button>
+        <button class="btn ghost small" id="file">Als Datei sichern</button>
+      </div>
+      <p class="note" style="margin:12px 0 0">Der Code ist nur umgeschrieben, nicht verschlüsselt. Wer sich damit auskennt, kann ihn zurückverwandeln und die Zettel lesen, die noch im Glas liegen. Schick ihn nur an dich selbst.</p>
+      <div class="msg" id="expMsg"></div>
+    </div>
+    <div class="part">
+      <h3>Ritual hierher holen</h3>
+      <p>Füg den Code ein oder wähl die gesicherte Datei aus.</p>
+      <textarea id="paste" placeholder="Code hier einfügen" aria-label="Code einfügen"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn small" id="imp">Einlesen</button>
+        <input type="file" id="impFile" accept=".txt,text/plain" aria-label="Sicherungsdatei wählen">
+      </div>
+      <div class="msg" id="impMsg"></div>
+    </div>
+    <p style="margin:16px 0 0"><button class="btn ghost small" id="mvClose">Schließen</button></p>
+  </div>
+</div></section>
+
+<section id="data"><div class="wrap">
+  <details class="card sans" id="dataBox"><summary>Deine Daten auf diesem Gerät</summary><div id="dataBody" style="margin-top:12px;font-size:15px"></div></details>
+</div></section>
+
 <footer><div class="wrap">
-  <p><b>Deine Wünsche bleiben auf diesem Gerät.</b> Diese Seite hat keinen Server, kein Konto und kein Tracking; alles liegt nur im Speicher deines Browsers. Ein verbrannter Zettel wird auch dort gelöscht. Wer den Browserspeicher leert oder ein anderes Gerät nimmt, beginnt neu.</p>
+  <p><b>Deine Wünsche bleiben auf diesem Gerät.</b> Diese Seite hat keinen Server, kein Konto und kein Tracking; alles liegt nur im Speicher deines Browsers. Ein verbrannter Zettel wird auch dort gelöscht. Wer den Browserspeicher leert oder ein anderes Gerät nimmt, beginnt neu, außer er hat das Ritual vorher mit „Mitnehmen“ gesichert.</p>
   <p>Texte der Nächte frei im Ton von Mascha Kaléko geschrieben, keine Zitate.</p>
 </div></footer>
 </main>
+<div id="print"></div>
 
 <script>
 (()=>{
@@ -245,14 +331,14 @@ function renderWrite(){
 $("#seal").addEventListener("click",()=>{
   if(st.wishes.filter(w=>w.trim()).length<13)return;
   const o=[...Array(13).keys()];for(let i=12;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
-  st.order=o;st.sealed=true;save();render();scrollTo({top:$("#app").offsetTop-10,behavior:"smooth"});
+  st.order=o;st.sealed=true;save();persist();render();scrollTo({top:$("#app").offsetTop-10,behavior:"smooth"});
 });
 
 function renderJar(){
   const left=13-st.burned.length-(st.revealed?1:0);
   let papers="";for(let i=0;i<left;i++){const x=24+(i%4)*14,y=100-Math.floor(i/4)*12;papers+=`<rect x="${x}" y="${y-8}" width="12" height="8" rx="1" fill="#f3e6bf" transform="rotate(${(i*37)%30-15} ${x+6} ${y-4})"/>`}
   $("#jar").innerHTML=`<path d="M30 14h40v10c10 6 16 14 16 26v56c0 6-4 10-10 10H24c-6 0-10-4-10-10V50c0-12 6-20 16-26z" fill="rgba(207,227,245,.08)" stroke="rgba(207,227,245,.55)" stroke-width="2"/><rect x="27" y="6" width="46" height="9" rx="3" fill="#8a6a3a"/>${papers}`;
-  $("#jarText").innerHTML=left===13?"Dreizehn gefaltete Zettel liegen im Glas. Was darauf steht, weiß jetzt niemand mehr.":left>0?`Noch <b>${left}</b> ${left===1?"Zettel":"Zettel"} im Glas.`:"Das Glas ist leer.";
+  $("#jarText").innerHTML=st.paper&&left===13?"Deine dreizehn Zettel liegen in deinem echten Glas. Hier zählst du die Nächte mit.":left===13?"Dreizehn gefaltete Zettel liegen im Glas. Was darauf steht, weiß jetzt niemand mehr.":left>0?`Noch <b>${left}</b> ${left===1?"Zettel":"Zettel"} im Glas.`:"Das Glas ist leer.";
 }
 
 function renderNights(){
@@ -285,7 +371,7 @@ function renderStage(){
       if(!st.revealed){s.innerHTML=`<p class="fade">Zwölf Zettel sind verbrannt. Einer liegt noch im Glas.</p><button class="btn" id="rev">Den dreizehnten Zettel öffnen</button>`;$("#rev").onclick=()=>{st.revealed=true;save();renderJar();renderStage()};return}
       const w=st.wishes[st.order[12]]||"";
       s.innerHTML=`<div class="last"><div class="sans" style="font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8a6a3a">Der dreizehnte Wunsch</div><div class="w"></div><p style="font-style:italic;line-height:1.6">${LAST}</p><p class="sans" style="font-size:14px;margin:0">Dein Auftrag fürs Jahr: Um diesen Wunsch kümmerst du dich selbst.</p></div>`;
-      s.querySelector(".w").textContent=w;return}
+      s.querySelector(".w").textContent=st.paper?"Nimm jetzt den letzten Zettel aus deinem Glas und lies ihn.":w;if(st.paper)s.querySelector(".w").style.fontSize="18px";return}
     s.innerHTML=`<p class="fade">Alle zwölf Zettel sind verbrannt.<br>Am <b>${fmt(lastOpen(Y))}</b> darfst du den letzten öffnen.</p>`;return}
   const nx=Array.from({length:12},(_,i)=>i+1).find(x=>!st.burned.includes(x));
   s.innerHTML=`<p class="fade">Heute ist kein Zettel mehr dran.<br>Die nächste Nacht öffnet am <b>${fmt(nightStart(Y,nx))}</b> um 21 Uhr.</p><p class="note sans" style="border:0">Du kannst oben auf eine verbrannte Nacht tippen und deine Notizen lesen.</p>`;
@@ -293,7 +379,9 @@ function renderStage(){
 
 function drawPaper(n){
   const s=$("#stage");
-  s.innerHTML=`<p>Der Zettel bleibt gefaltet. Lies ihn nicht, gib ihn ab.</p><div class="paper draw" id="paper"></div><button class="btn" id="burn">Verbrennen</button>`;
+  s.innerHTML=st.paper
+    ?`<p>Zieh jetzt blind einen Zettel aus deinem Glas und verbrenne ihn ungelesen, am besten in einer feuerfesten Schale.</p><div class="paper draw" id="paper"></div><button class="btn" id="burn">Ist verbrannt</button>`
+    :`<p>Der Zettel bleibt gefaltet. Lies ihn nicht, gib ihn ab.</p><div class="paper draw" id="paper"></div><button class="btn" id="burn">Verbrennen</button>`;
   $("#burn").onclick=()=>{
     $("#burn").disabled=true;const p=$("#paper");p.classList.remove("draw");p.classList.add("burn");
     for(let i=0;i<14;i++){const e=document.createElement("i");e.className="spark";e.style.setProperty("--dx",(Math.random()*160-80)+"px");e.style.setProperty("--dy",(-60-Math.random()*120)+"px");e.style.animationDelay=(.6+Math.random()*1.6)+"s";s.appendChild(e)}
@@ -319,7 +407,7 @@ $("#ics").onclick=()=>{
 $("#exp").onclick=()=>{
   let md=`# Raunächte ${Y}/${Y+1}\n\n`;
   for(let n=1;n<=12;n++){if(!st.burned.includes(n))continue;md+=`## ${n}. Raunacht · ${MONTHS[n-1]}\n\n*${NIGHTS[n-1][1]}*\n\n${(st.notes[n]||"").trim()||"–"}\n\n`}
-  if(st.revealed)md+=`## Der dreizehnte Wunsch\n\n${st.wishes[st.order[12]]}\n`;
+  if(st.revealed&&!st.paper)md+=`## Der dreizehnte Wunsch\n\n${st.wishes[st.order[12]]}\n`;
   download("raunaechte-"+Y+".md","text/markdown",md);
 };
 let armed=false;
@@ -327,6 +415,142 @@ $("#reset").onclick=e=>{
   if(!armed){armed=true;e.target.textContent="Wirklich? Alles löschen";setTimeout(()=>{armed=false;e.target.textContent="Neu beginnen"},4000);return}
   localStorage.removeItem(key(Y));location.reload();
 };
+
+
+/* ---------- Speicher absichern ---------- */
+function persist(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}}
+if(st.sealed)persist();
+
+/* ---------- Hinweis Home-Bildschirm ---------- */
+(function hint(){
+  const ua=navigator.userAgent;
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  if(standalone)return;
+  const iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat|TikTok|GSA\//.test(ua);
+  let t="";
+  if(inApp)t+="<b>Du bist gerade im Browser einer App.</b> Öffne die Seite lieber in Safari oder Chrome, sonst kann dein Ritual dort verloren gehen. ";
+  if(iOS){
+    t+=st.sealed
+      ?"<b>Tipp:</b> Auf dem Home-Bildschirm ist dein Ritual sicherer aufgehoben (Teilen, dann „Zum Home-Bildschirm“). Die Home-Bildschirm-App hat aber ihren eigenen Speicher: Hol dein Ritual mit „Auf anderes Gerät mitnehmen“ hinüber. Bitte nicht im privaten Modus."
+      :"<b>Tipp, bevor du schreibst:</b> Leg die Seite auf deinen Home-Bildschirm (Teilen, dann „Zum Home-Bildschirm“) und schreib deine Wünsche dort. Da ist dein Ritual sicherer aufgehoben. Bitte nicht im privaten Modus.";
+  }else{
+    t+="<b>Tipp:</b> Öffne die Seite immer im selben Browser und nicht im privaten Modus. Über das Browsermenü kannst du sie zum Startbildschirm hinzufügen.";
+  }
+  const h=$("#homeHint");h.innerHTML=t;h.classList.remove("hide");
+})();
+
+/* ---------- Mitnehmen / hierher holen ---------- */
+function b64e(s){let r="";for(const x of new TextEncoder().encode(s))r+=String.fromCharCode(x);return btoa(r)}
+function b64d(s){const r=atob(s);return new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0)))}
+function makeCode(){return "DN1."+b64e(JSON.stringify({v:1,y:Y,st}))}
+function openMove(withExport){
+  $("#expPart").classList.toggle("hide",!withExport);
+  if(withExport){$("#code").value=makeCode();$("#expMsg").textContent=""}
+  $("#impMsg").textContent="";
+  $("#move").classList.remove("hide");
+  scrollTo({top:$("#move").offsetTop-10,behavior:"smooth"});
+}
+$("#mv").onclick=()=>openMove(true);
+$("#impOpen").onclick=()=>openMove(false);
+$("#mvClose").onclick=()=>$("#move").classList.add("hide");
+$("#copy").onclick=()=>{
+  const t=$("#code");const ok=()=>$("#expMsg").textContent="Kopiert. Jetzt auf dem anderen Gerät einfügen.";
+  const fb=()=>{t.focus();t.select();try{document.execCommand("copy");ok()}catch(e){$("#expMsg").textContent="Bitte den Code markieren und kopieren."}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,fb);else fb();
+};
+if(navigator.share){$("#share").classList.remove("hide");$("#share").onclick=()=>navigator.share({title:"Dreizehn Nächte",text:$("#code").value}).catch(()=>{})}
+$("#file").onclick=()=>{
+  const url=location.href.split("?")[0].split("#")[0];
+  download("raunaechte-sicherung-"+Y+".txt","text/plain",`Dreizehn Nächte · Sicherung der Raunächte ${Y}/${Y+1}\nZum Einlesen auf ${url} unter „Ritual hierher holen“ diese Datei wählen oder den Code einfügen.\n\n${$("#code").value}\n`);
+  $("#expMsg").textContent="Datei gespeichert.";
+};
+let impArmed=false;
+function doImport(text){
+  const m=$("#impMsg");
+  const hit=(text||"").replace(/\s+/g,"").match(/DN1\.([A-Za-z0-9+\/=]+)/);
+  if(!hit){m.textContent="Das sieht nicht nach einem Code dieser Seite aus.";return}
+  let d;try{d=JSON.parse(b64d(hit[1]))}catch(e){m.textContent="Der Code ist unvollständig. Bitte ganz kopieren.";return}
+  const s=d&&d.st;
+  const valid=s&&Array.isArray(s.wishes)&&s.wishes.length===13&&Array.isArray(s.burned)&&Array.isArray(s.order)&&(!s.sealed||s.order.length===13)&&typeof s.notes==="object";
+  if(!valid){m.textContent="Der Code ist beschädigt.";return}
+  if(d.y!==Y){m.textContent=`Dieser Code gehört zu den Raunächten ${d.y}/${String(d.y+1).slice(2)}, nicht zu ${Y}/${String(Y+1).slice(2)}.`;return}
+  const hasOwn=st.sealed||st.wishes.some(w=>w.trim());
+  if(hasOwn&&!impArmed){impArmed=true;m.textContent="Auf diesem Gerät gibt es schon ein Ritual. Nochmal tippen, dann wird es ersetzt.";setTimeout(()=>{impArmed=false},5000);return}
+  try{localStorage.setItem(key(Y),JSON.stringify(s))}catch(e){m.textContent="Speichern ging nicht. Bist du im privaten Modus?";return}
+  persist();location.reload();
+}
+$("#imp").onclick=()=>doImport($("#paste").value);
+$("#impFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$("#paste").value=t.trim().split("\n").pop();doImport(t)})};
+
+
+/* ---------- Echte Zettel ---------- */
+let paperArmed=false;
+$("#paperMode").onclick=e=>{
+  if(!paperArmed){paperArmed=true;e.target.textContent="Sicher? Nochmal tippen, dann zählt die Seite nur noch mit";setTimeout(()=>{paperArmed=false;e.target.textContent="Ich schreibe auf Papier, hier nur mitzählen"},5000);return}
+  st={wishes:Array(13).fill(""),sealed:true,paper:true,order:[...Array(13).keys()],burned:[],revealed:false,notes:{}};
+  save();persist();render();scrollTo({top:$("#app").offsetTop-10,behavior:"smooth"});
+};
+
+/* ---------- Drucken ---------- */
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function buildPrint(){
+  const typed=!st.sealed&&st.wishes.some(w=>w.trim());
+  const lines=k=>'<div class="ln"></div>'.repeat(k);
+  let h=`<h1>Dreizehn Nächte · Raunächte ${Y}/${String(Y+1).slice(2)}</h1>
+  <p class="lead">Schneide die dreizehn Zettel aus, schreib auf jeden einen Wunsch, falte sie und leg sie in ein Glas. In jeder Raunacht ziehst du blind einen und verbrennst ihn ungelesen. Den letzten öffnest du am ${fmt(lastOpen(Y))}: Um diesen Wunsch kümmerst du dich selbst.</p>
+  <div class="slips">`;
+  for(let i=0;i<13;i++){const w=typed?st.wishes[i].trim():"";h+=`<div class="slip"><span class="nr">${i+1}</span>${w?`<div class="wt">${esc(w)}</div>`:lines(4)}</div>`}
+  h+=`</div><p class="safe">Feuer nur in einer feuerfesten Schale, mit Wasser in der Nähe, nie unbeaufsichtigt.</p>
+  <div class="book"><h2>Begleitheft · eine Nacht, ein Monat</h2>
+  <p class="lead">Jede Nacht öffnet um 21 Uhr. Abhaken, wenn der Zettel verbrannt ist, und notieren, was dir zur Frage einfällt.</p>`;
+  for(let n=1;n<=12;n++){
+    const note=(st.notes[n]||"").trim(),done=st.burned.includes(n);
+    h+=`<div class="nb"><div class="hd"><span>${n}. Raunacht · ${MONTHS[n-1]}</span><span>${fmt(nightStart(Y,n))}, ab 21 Uhr</span></div>
+    <div class="pv">${NIGHTS[n-1][0]}</div><div class="pq"><span class="box"${done?' style="background:#000"':""}></span>Zettel verbrannt · <i>${NIGHTS[n-1][1]}</i></div>
+    ${note?`<div class="nt2">${esc(note)}</div>`:lines(2)}</div>`}
+  h+=`<div class="nb"><div class="hd"><span>Der dreizehnte Zettel</span><span>${fmt(lastOpen(Y))}</span></div>
+    <div class="pv">${LAST}</div><div class="pq"><span class="box"></span>Geöffnet. Mein Auftrag fürs Jahr:</div>${lines(2)}</div>
+  <p class="lead" style="margin-top:4mm;font-size:8.5pt">Texte frei im Ton von Mascha Kaléko geschrieben, keine Zitate. ${esc(location.href.split("?")[0].split("#")[0])}</p></div>`;
+  $("#print").innerHTML=h;
+}
+addEventListener("beforeprint",buildPrint);
+$("#printBtn1").onclick=$("#printBtn2").onclick=()=>{buildPrint();print()};
+
+/* ---------- Deine Daten ---------- */
+const OWN=/^(demo-)?dreizehn-naechte-(\d{4})$/;
+function ownKeys(){const k=[];for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(OWN.test(x))k.push(x)}return k.sort()}
+let delArmed=null;
+function renderData(){
+  const b=$("#dataBody");let rows="";
+  for(const k of ownKeys()){
+    const [,demo,yy]=k.match(OWN),y=+yy;let d={};try{d=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
+    const wn=(d.wishes||[]).filter(w=>w&&w.trim()).length,bn=(d.burned||[]).length,nn=Object.values(d.notes||{}).filter(x=>x&&x.trim()).length;
+    const stt=!d.sealed?`${wn} von 13 Wünschen geschrieben, noch nicht gefaltet`:d.paper?`Papier-Zettel, ${bn} von 12 Nächten verbrannt`:`gefaltet, ${bn} von 12 verbrannt${d.revealed?", 13. Zettel offen":""}`;
+    const kb=((k.length+(localStorage.getItem(k)||"").length)*2/1024).toFixed(1).replace(".",",");
+    rows+=`<tr><td><b>Raunächte ${y}/${String(y+1).slice(2)}</b>${demo?" (Probe)":""}${y===Y&&!!demo===DEMO?" · gerade offen":""}<br><span style="color:var(--soft)">${stt}, ${nn} Notiz${nn===1?"":"en"} · ${kb} KB</span></td>
+    <td><button class="btn ghost small" data-del="${k}">${delArmed===k?"Wirklich löschen?":"Löschen"}</button></td></tr>`}
+  b.innerHTML=`<p>Alles liegt im Speicher deines Browsers, nur für diese Seite. Nichts davon wird gesendet.</p>
+  ${rows?`<table class="dt">${rows}</table>`:`<p style="color:var(--soft)">Noch nichts gespeichert.</p>`}
+  <p id="persistLine" style="color:var(--soft);font-size:14px">Speicherschutz wird geprüft …</p>
+  <div class="row">
+    <button class="btn ghost small" id="dExp">Sichern oder mitnehmen</button>
+    <button class="btn ghost small" id="dImp">Ritual hierher holen</button>
+    ${rows?`<button class="btn ghost small" id="dAll">${delArmed==="*"?"Wirklich alles löschen?":"Alles löschen"}</button>`:""}
+  </div>
+  <p class="note" style="margin-top:12px">Andere Daten deines Browsers fasst diese Seite nicht an.</p>`;
+  b.querySelectorAll("[data-del]").forEach(x=>x.onclick=()=>{const k=x.dataset.del;if(delArmed!==k){delArmed=k;renderData();setTimeout(()=>{if(delArmed===k){delArmed=null;renderData()}},5000);return}
+    localStorage.removeItem(k);delArmed=null;if(k===key(Y))location.reload();else renderData()});
+  $("#dExp").onclick=()=>openMove(true);$("#dImp").onclick=()=>openMove(false);
+  if($("#dAll"))$("#dAll").onclick=()=>{if(delArmed!=="*"){delArmed="*";renderData();setTimeout(()=>{if(delArmed==="*"){delArmed=null;renderData()}},5000);return}
+    ownKeys().forEach(k=>localStorage.removeItem(k));location.reload()};
+  const pl=$("#persistLine");
+  if(navigator.storage&&navigator.storage.persisted){navigator.storage.persisted().then(ok=>{
+    pl.innerHTML=ok?"Speicherschutz: <b>an</b>. Der Browser räumt diese Daten nicht von selbst weg.":`Speicherschutz: aus. Der Browser darf bei Platzmangel aufräumen. <button class="linkbtn" id="askP">Schutz anfragen</button>`;
+    const a=$("#askP");if(a)a.onclick=()=>navigator.storage.persist().then(()=>renderData(),()=>renderData())}).catch(()=>{pl.textContent=""})}
+  else pl.textContent="Speicherschutz: Dieser Browser gibt dazu keine Auskunft. Eine Sicherung per „Mitnehmen“ hilft trotzdem.";
+}
+$("#dataBox").addEventListener("toggle",()=>{if($("#dataBox").open)renderData()});
 
 render();
 })();
