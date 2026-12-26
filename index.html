@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Raunächte">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Dreizehn Nächte · Die Raunächte</title>
+<title>Zwölf Nächte · Die Raunächte</title>
 <style>
 :root{--night:#0b1530;--deep:#081024;--ink:#eef1f8;--soft:#b9c3dc;--gold:#e9c46a;--ember:#ff8a3d;--frost:#cfe3f5;--card:rgba(255,255,255,.05);--line:rgba(207,227,245,.18)}
 *{box-sizing:border-box}
@@ -199,8 +199,8 @@ footer{border-top:1px solid var(--line)}
 <div class="aurora" aria-hidden="true"></div><div class="sky" id="sky" aria-hidden="true"></div>
 <div class="wrap">
   <svg class="moon" id="moon" viewBox="0 0 100 100" role="img" aria-label="Mondphase heute"></svg>
-  <h1>Dreizehn <em>Nächte</em></h1>
-  <p class="sub">Zwölf Wünsche für den Rauch, einer für dich.</p>
+  <h1>Zwölf <em>Nächte</em></h1>
+  <p class="sub">Dreizehn Wünsche: zwölf für den Rauch, einer für dich.</p>
   <div class="status sans" id="status">…</div>
 </div>
 <div class="scene"><svg class="forest" viewBox="0 0 680 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 L0 84 L14 45 L21 66 L18 66 L29 84 L44 51 L51 69 L48 68 L59 84 L72 20 L77 55 L74 54 L84 84 L96 31 L102 60 L100 59 L109 84 L126 51 L133 69 L129 68 L142 84 L161 22 L169 56 L166 55 L180 84 L194 52 L199 70 L197 69 L207 84 L220 27 L225 58 L222 57 L232 84 L247 50 L254 69 L251 68 L262 84 L276 49 L281 68 L279 68 L289 84 L305 27 L312 58 L309 57 L321 84 L333 18 L338 54 L336 53 L345 84 L358 40 L363 64 L360 63 L370 84 L387 51 L394 69 L391 68 L404 84 L420 29 L428 59 L424 58 L437 84 L449 40 L454 64 L452 63 L461 84 L473 19 L478 55 L476 53 L485 84 L504 46 L512 67 L508 66 L522 84 L536 28 L542 59 L539 58 L550 84 L563 20 L569 55 L566 54 L576 84 L588 18 L594 54 L592 53 L601 84 L615 19 L621 55 L618 53 L629 84 L648 43 L656 66 L652 65 L666 84 L678 18 L684 54 L682 53 L691 84 L680 110 Z" fill="#13224a"/><path d="M0 110 L0 100 L20 72 L29 87 L25 87 L40 100 L58 75 L65 89 L62 88 L75 100 L94 56 L102 80 L99 79 L113 100 L128 60 L135 82 L132 81 L144 100 L159 59 L166 82 L163 81 L174 100 L190 63 L198 83 L194 83 L207 100 L227 61 L236 82 L232 82 L247 100 L265 54 L273 79 L269 78 L283 100 L300 64 L308 84 L305 83 L318 100 L338 64 L346 84 L342 83 L357 100 L374 69 L382 86 L379 85 L392 100 L408 53 L416 79 L412 78 L425 100 L441 56 L448 80 L445 79 L457 100 L478 71 L487 87 L483 86 L499 100 L514 60 L521 82 L518 81 L530 100 L547 62 L554 83 L551 82 L564 100 L582 50 L591 78 L587 76 L601 100 L618 55 L626 80 L623 79 L636 100 L654 69 L663 86 L659 85 L673 100 L692 76 L701 89 L697 89 L712 100 L680 110 Z" fill="#081024"/><rect y="99" width="680" height="11" fill="#081024"/></svg><svg class="candle" viewBox="0 0 64 132" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffd27a" stop-opacity=".65"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#b9a37a"/><stop offset=".45" stop-color="#f6ead0"/><stop offset="1" stop-color="#9c8660"/></linearGradient></defs><circle class="halo" cx="32" cy="34" r="56" fill="url(#gl)"/><g class="flame"><path d="M32 12C40 24 43 31 43 37a11 11 0 0 1-22 0c0-7 5-13 11-25z" fill="#ffb14a"/><path d="M32 26c4 6 6 10 6 13a6 6 0 0 1-12 0c0-4 3-7 6-13z" fill="#fff3c4"/></g><path d="M32 46v10" stroke="#3a2a18" stroke-width="2"/><rect x="18" y="54" width="28" height="74" rx="4" fill="url(#wax)"/><ellipse cx="32" cy="55" rx="14" ry="4" fill="#fbf1da"/><path d="M22 55c0 9 1 16 4 16s2-9 3-14z" fill="#fbf1da"/></svg></div>
@@ -557,10 +557,10 @@ $("#copy").onclick=()=>{
   const fb=()=>{t.focus();t.select();try{document.execCommand("copy");ok()}catch(e){$("#expMsg").textContent="Bitte den Code markieren und kopieren."}};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,fb);else fb();
 };
-if(navigator.share){$("#share").classList.remove("hide");$("#share").onclick=()=>navigator.share({title:"Dreizehn Nächte",text:$("#code").value}).catch(()=>{})}
+if(navigator.share){$("#share").classList.remove("hide");$("#share").onclick=()=>navigator.share({title:"Zwölf Nächte",text:$("#code").value}).catch(()=>{})}
 $("#file").onclick=()=>{
   const url=location.href.split("?")[0].split("#")[0];
-  download("raunaechte-sicherung-"+Y+".txt","text/plain",`Dreizehn Nächte · Sicherung der Raunächte ${Y}/${Y+1}\nZum Einlesen auf ${url} unter „Ritual hierher holen“ diese Datei wählen oder den Code einfügen.\n\n${$("#code").value}\n`);
+  download("raunaechte-sicherung-"+Y+".txt","text/plain",`Zwölf Nächte · Sicherung der Raunächte ${Y}/${Y+1}\nZum Einlesen auf ${url} unter „Ritual hierher holen“ diese Datei wählen oder den Code einfügen.\n\n${$("#code").value}\n`);
   $("#expMsg").textContent="Datei gespeichert.";
 };
 let impArmed=false;
@@ -595,7 +595,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function buildPrint(){
   const typed=!st.sealed&&st.wishes.some(w=>w.trim());
   const lines=k=>'<div class="ln"></div>'.repeat(k);
-  let h=`<h1>Dreizehn Nächte · Raunächte ${Y}/${String(Y+1).slice(2)}</h1>
+  let h=`<h1>Zwölf Nächte · Raunächte ${Y}/${String(Y+1).slice(2)}</h1>
   <p class="lead">Schneide die dreizehn Zettel aus, schreib auf jeden einen Wunsch, falte sie und leg sie in ein Glas. Schreib bejahend, in der Gegenwart und über das, was bei dir liegt. In jeder Raunacht ziehst du blind einen und verbrennst ihn ungelesen. Den letzten öffnest du am ${fmt(lastOpen(Y))}: Um diesen Wunsch kümmerst du dich selbst.</p>
   <div class="slips">`;
   for(let i=0;i<13;i++){const w=typed?st.wishes[i].trim():"";h+=`<div class="slip"><span class="nr">${i+1}</span>${w?`<div class="wt">${esc(w)}</div>`:lines(4)}</div>`}
